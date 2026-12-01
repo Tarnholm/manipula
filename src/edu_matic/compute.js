@@ -271,6 +271,16 @@ function computeUnit(unit, idx, project, isM2, entryType) {
   // ── Weapon attribute flags (ap/bp/spear/pike/prec/thrown/…) ─
   Object.assign(out, computeWeaponAttrs(r, project));
 
+  // DisableSkirmisherWedge (Mod Info -> Globals): a unit with skirmish mode
+  // (a missile weapon that is not a precursor) has no button to leave
+  // wedge, so it would sit in wedge from the start of every battle. Drop
+  // wedge entirely, specialty wedge included. Here, after the weapon
+  // attributes, because prec is only known once they are written.
+  if (out["formation2"] === "wedge" && hasSkirmishMode(out)
+      && globalFlagOn((project.globals || {}).DisableSkirmisherWedge)) {
+    delete out["formation2"];
+  }
+
   // ── Secondary weapon numeric stats (attack/charge/missile/…) ─
   Object.assign(out, computeSecondary(r, mr, project));
 
@@ -315,6 +325,12 @@ function hasRangedAndMelee(out) {
       && out["s wpn type"] === "melee"
       && Number(out["s attack"]) > 0
       && out["s charge"] != null;
+}
+
+/** Skirmish mode in game: a primary missile weapon (missile range > 0)
+ *  that is not a precursor (no `prec`, which throws before the charge). */
+function hasSkirmishMode(out) {
+  return Number(out["msl range"]) > 0 && !out["prec"];
 }
 
 /** ShipNonScaling: on when the global reads 1 / Y and the unit is a ship. */

@@ -243,6 +243,7 @@ a 17-armour unit too.
 |---|---|---|
 | `CavBGSkirmish` | ✔ **[Manipula]** | Non-zero makes general / cavalry-bodyguard units emit `class skirmish` instead of `light` / `missile`. Blank → 0 (the prior behaviour). |
 | `DisableGeneralWedge` | ✔ **[Manipula]** | `1` or `Y`: a general's unit (the entry carrying `general_unit`) never gets `wedge` as formation2 from the culture's *Wedge min class* or the Formations table. A specialty with `wedge` in a special ability slot still gives it one. Blank / `0` → off (the prior behaviour). |
+| `DisableSkirmisherWedge` | ✔ **[Manipula]** | `1` or `Y`: a unit with skirmish mode (a primary missile weapon that is not a precursor, i.e. no `prec`) never has `wedge` as formation2, from any source, its specialty included. Such units start battles in wedge and have no button to leave it. Precursor javelin units and melee units are untouched. Blank / `0` → off (the prior behaviour). On the RIS roster, 1 removes wedge from 17 javelin cavalry entries and changes nothing else. |
 | `aor_default_rec_priority` | ✔ | The `recruit_priority_offset` written on AoR and Merc entries (RIS uses −100 to push them below factional units). Also accepted under the old name `AorRecrPriority`. |
 
 ## 12. M2TW-only

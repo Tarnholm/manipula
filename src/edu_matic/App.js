@@ -68,6 +68,13 @@ const NEW_HEAT_TERRAIN_GLOBALS = {
   // and loses him. 0 / blank = off, the previous behaviour. Consumed in
   // formulas/misc.js computeFormation2.
   DisableGeneralWedge: 0,
+  // Disable Skirmisher Wedge: with DisableSkirmisherWedge on (1 or Y), a
+  // unit with skirmish mode (a missile weapon that is not a precursor) never
+  // has wedge as formation2 - not from the culture, the Formations table or
+  // a specialty. Such units start battles in wedge and have no button to
+  // leave it. 0 / blank = off. Consumed in compute.js after the weapon
+  // attributes.
+  DisableSkirmisherWedge: 0,
   // Rounded Unit Costs: with RoundedUnitCosts on (1 or Y), every denarii
   // figure on stat_cost (price, upkeep, upgrades, custom battle) is rounded
   // to the nearest 10, an exact 5 upwards (743 → 740, 735 → 740). A cost
